@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BloodLink</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+  <div class="brand"><span class="drop"></span>BloodLink</div>
+  <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <a href="#login" data-role="donor" class="on">Donate</a>
+    <a href="#login" data-role="receiver">Get Blood</a>
+    <a href="#login" data-role="hospital">Hospital Portal</a>
+    <a href="#login" data-role="camp">Camp Organisers</a>
+  </nav>
+</header>
+
+  <main class="hero" id="home">
+    <section>
+      <h1>Find a donor.<br>Or become one.</h1>
+      <p>BloodLink connects people who need blood with people willing to give it.</p>
+      <button type="button" class="urgent" id="urgent">Need blood urgently?</button>
+<p class="urgent-note">In a real emergency, call your local emergency number or go to the nearest hospital.</p>
+      <h3 id="picker">Pick a blood group</h3>
+<div class="groups" id="groups"></div>
+<div class="result">
+  <p><b id="sel">O+</b> can give blood to:</p>
+  <div id="give"></div>
+  <p>Can receive blood from:</p>
+  <div id="get"></div>
+</div>
+    </section>
+
+   <section class="card" id="login">
+  <div id="auth-box">
+    <div class="tabs">
+      <button type="button" class="tab active" id="tab-donor">I am a donor</button>
+      <button type="button" class="tab" id="tab-receiver">I need blood</button>
+    </div>
+
+    <h2 id="login-title">Donor login</h2>
+    <form id="auth-form">
+      <div id="reg-fields" hidden>
+        <label for="name" id="name-label">Full name</label>
+        <input id="name" type="text">
+        <div id="group-box">
+        <select id="group">
+          <option value="">Select</option>
+          <option>A+</option><option>A-</option>
+          <option>B+</option><option>B-</option>
+          <option>AB+</option><option>AB-</option>
+          <option>O+</option><option>O-</option>
+        </select>
+        </div>
+        <label for="city">City</label>
+        <input id="city" type="text">
+        <label for="phone">Phone number</label>
+        <input id="phone" type="tel">
+      </div>
+
+      <label for="email">Email</label>
+      <input id="email" type="email">
+      <label for="pw">Password</label>
+      <div class="pw-wrap">
+  <input id="pw" type="password">
+  <button type="button" class="pw-toggle" id="pw-toggle" aria-label="Show password">Show</button>
+</div>
+
+      <p class="error" id="error" hidden></p>
+      <button class="btn" id="submit-btn">Log in</button>
+    </form>
+    <button type="button" class="swap" id="swap">New here? Create an account</button>
+  </div>
+
+ <div id="user-box" hidden>
+  <h2 id="welcome"></h2>
+  <p id="who"></p>
+
+  <div id="donor-panel" hidden>
+    <div id="dp-alerts"></div>
+    <div class="switch-row">
+      <button type="button" class="switch" id="avail" aria-pressed="true" aria-label="Available to donate"></button>
+      <span id="avail-text"></span>
+    </div>
+
+    <label for="last">Last donated on</label>
+    <input id="last" type="date">
+
+    <h3>Requests for you</h3>
+    <div id="requests"></div>
+  </div>
+<div id="receiver-panel" hidden>
+  <h3>Emergency: find the best donors</h3>
+<form id="em-form">
+  <div class="stock-filter">
+    <div>
+      <label for="em-group">Blood group needed</label>
+      <select id="em-group"></select>
+    </div>
+    <div>
+      <label for="em-city">City</label>
+      <input id="em-city" type="text">
+    </div>
+  </div>
+  <button class="btn">Rank donors</button>
+</form>
+<div id="em-results"></div>
+  <h3>Search donors</h3>
+  <form id="search-form">
+    <label for="sg">Blood group needed</label>
+    <select id="sg"></select>
+    <label for="sc">City</label>
+    <input id="sc" type="text" placeholder="Any city">
+    <button class="btn">Search</button>
+  </form>
+  <div id="results"></div>
+
+  <h3>My requests</h3>
+  <div id="my-requests"></div>
+  <h3>Blood availability in hospitals</h3>
+<div class="stock-filter">
+  <div>
+    <label for="hs-group">Blood group</label>
+    <select id="hs-group"></select>
+  </div>
+  <div>
+    <label for="hs-city">City</label>
+    <input id="hs-city" type="text" placeholder="Any city">
+  </div>
+</div>
+<div id="hs-list"></div>
+<p class="note">Sample hospitals are for the demo. Always call the hospital to confirm before you go.</p>
+
+<h3>My hospital requests</h3>
+<div id="hs-mine"></div>
+</div>
+   <div id="hospital-panel" hidden>
+  <div id="hp-alert" class="error" hidden></div>
+  <h3>Blood stock <span class="mut" id="hp-updated"></span></h3>
+  <div class="tiles" id="hp-tiles"></div>
+  <h3>Requests from receivers</h3>
+  <div id="hp-requests"></div>
+</div>
+<div id="camp-panel" hidden>
+  <h3>Add a donation camp</h3>
+  <form id="camp-form">
+    <label for="cp-name">Camp name</label>
+    <input id="cp-name" type="text">
+    <div class="stock-filter">
+      <div>
+        <label for="cp-date">Date</label>
+        <input id="cp-date" type="date">
+      </div>
+      <div>
+        <label for="cp-time">Time</label>
+        <input id="cp-time" type="text" placeholder="9:00 AM to 2:00 PM">
+      </div>
+    </div>
+    <label for="cp-venue">Venue</label>
+    <input id="cp-venue" type="text">
+    <label for="cp-city">City</label>
+    <input id="cp-city" type="text">
+    <p class="error" id="cp-error" hidden></p>
+    <button class="btn">Add camp</button>
+  </form>
+  <h3>My camps</h3>
+  <div id="cp-list"></div>
+</div>
+<div id="soon-panel" hidden>
+     <p class="empty">Your dashboard is being built in the next step. For now you can log in and log out.</p>
+   </div>
+  <button type="button" class="btn" id="logout">Log out</button>
+</div>
+</section>
+  </main>
+  <section class="info">
+  <h2>Why donate blood?</h2>
+  <div class="cards">
+    <div class="info-card">
+      <h3>Saves lives</h3>
+      <p>One donation can help more than one patient, from accident victims to people having surgery.</p>
+    </div>
+    <div class="info-card">
+      <h3>Quick and safe</h3>
+      <p>The donation itself takes only about 10 to 15 minutes, using a new sterile kit each time.</p>
+    </div>
+    <div class="info-card">
+      <h3>Always needed</h3>
+      <p>Blood can't be made in a factory and doesn't last long, so hospitals need donors all year.</p>
+    </div>
+  </div>
+
+  <h2>Who can donate?</h2>
+  <ul class="checklist">
+    <li>Age between 18 and 65 years</li>
+    <li>Weight above 45 kg</li>
+    <li>In good health on the day of donation</li>
+    <li>A gap of at least 3 months since your last donation</li>
+  </ul>
+  <p class="info-note">These are common guidelines. The doctor at the donation centre makes the final decision.</p>
+</section>
+<section class="faq">
+  <h2>Frequently asked questions</h2>
+
+  <div class="faq-item">
+    <button type="button" class="faq-q" aria-expanded="false">Does donating blood hurt?</button>
+    <div class="faq-a"><p>You feel a quick pinch when the needle goes in. Most people feel little or nothing after that.</p></div>
+  </div>
+
+  <div class="faq-item">
+    <button type="button" class="faq-q" aria-expanded="false">How often can I donate?</button>
+    <div class="faq-a"><p>Usually there must be a gap of at least 3 months between whole blood donations. The donation centre will tell you the exact rule.</p></div>
+  </div>
+
+  <div class="faq-item">
+    <button type="button" class="faq-q" aria-expanded="false">Can I donate if I am unwell?</button>
+    <div class="faq-a"><p>No. Wait until you have fully recovered. The staff check your health before every donation.</p></div>
+  </div>
+
+  <div class="faq-item">
+    <button type="button" class="faq-q" aria-expanded="false">What should I eat before donating?</button>
+    <div class="faq-a"><p>Have a normal meal and drink plenty of water. Don't go to donate on an empty stomach.</p></div>
+  </div>
+
+  <div class="faq-item">
+    <button type="button" class="faq-q" aria-expanded="false">Who can see my phone number on BloodLink?</button>
+    <div class="faq-a"><p>A receiver sees a donor's phone number only after the donor accepts their request.</p></div>
+  </div>
+</section>
+  <script src="script.js"></script>
+</body>
+</html>
